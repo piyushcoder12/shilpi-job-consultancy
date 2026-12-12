@@ -119,6 +119,12 @@ html,body{overflow-x:hidden!important;background:#F7F5EF!important}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script>
+ <script async src="https://www.googletagmanager.com/gtm.js?id=G-ECZW8PD8XW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <script>
 (async function(){const grid=document.getElementById('publicBlogGrid'),cfg=window.SHILPI_SUPABASE_CONFIG;if(!grid||!cfg||!cfg.url||!cfg.anonKey||!window.supabase)return;try{const c=window.supabase.createClient(cfg.url,cfg.anonKey);const {data,error}=await c.from('blogs').select('id,title,slug,excerpt,category,cover_image_url,published_at').eq('status','published').order('published_at',{ascending:false}).limit(12);if(error)throw error;if(!data||!data.length){grid.innerHTML='<p class="blog-empty">New career articles are coming soon.</p>';return;}grid.innerHTML=data.map(p=>{const esc=v=>String(v||'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const title=esc(p.title||'Career article'),cat=esc(p.category||'Career Guidance'),excerpt=esc(p.excerpt||'Read practical career guidance.'),date=p.published_at?new Date(p.published_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'Career Guidance',img=p.cover_image_url?`<img src="${esc(p.cover_image_url)}" alt="${title}" loading="lazy">`:'<div class="blog-icon">📝</div>';return `<article class="blog-card">${img}<div class="blog-copy"><div class="blog-caption">${cat}</div><h3>${title}</h3><div class="blog-meta">◷ ${date} · ${cat}</div><p>${excerpt}</p><a class="blog-read" href="/blog.html?slug=${encodeURIComponent(p.slug||'')}">Continue Reading ›</a></div></article>`;}).join('');}catch(e){console.warn('Blog list unavailable',e);}})();
 </script><script async src="https://www.instagram.com/embed.js"></script></body></html>
